@@ -1,3 +1,4 @@
+
 import discord
 import random
 from discord.ext import commands
@@ -42,6 +43,16 @@ async def roll(ctx, dice: str):
 
     result = ', '.join(str(random.randint(1, limit)) for r in range(rolls))
     await ctx.send(result)
+    
+@bot.command()
+async def repeat(ctx, times: int, content='repeating...'):
+    """Repeats a message multiple times."""
+    for i in range(times):
+        await ctx.send(content)
+
+@bot.command()
+async def help(ctx):
+    await ctx.send(bot.command)
     
 
 
